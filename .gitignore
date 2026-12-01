@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+venv/
+
+# example/test output images (keep code only)
+*.png
+*.PNG
+*.jpg
+*.jpeg
+*.bmp
+*.mp4
+*.avi
