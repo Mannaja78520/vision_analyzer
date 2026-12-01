@@ -1,21 +1,7 @@
 # vision_analyzer
 
 A modular **GUI tool** (Tkinter + OpenCV) for interactively tuning and exporting cable-detection pipelines.
-Each dated folder is a snapshot; `2026_06_02` is the current production version used by the wrap analyzers.
-
-## Folder structure
-
-```
-vision_analyzer/
-├── 2026_05_19/   # First working version
-├── 2026_05_22/   # Added config save/load
-├── 2026_05_23/   # Processing mixin refactor
-├── 2026_05_25/   # Export mixin + flowchart
-├── 2026_05_26/   # Full mixin split: config_io, export, flowchart, user_pipelines
-├── 2026_06_02/   # Current — added directional Gaussian blur (KX / KY sliders)
-├── 2026_06_16/   # Latest snapshot
-└── test/         # Exported standalone pipeline outputs
-```
+This repo holds only the latest version; older versions are in the git history (`git log`).
 
 ## How to run
 
@@ -26,9 +12,21 @@ conda activate intern_muroranIT_py312
 # Option B — any Python 3.12 env
 pip install ultralytics opencv-python numpy
 
-cd 2026_06_02
 python vision_analyzer.py
 ```
+
+Models, videos and screenshots are read from `intern_in_MuroranIT/intern_program`,
+expected to be cloned **next to** this repo:
+
+```
+D:\
+├── intern_in_MuroranIT/   # models/, videos/, pictures/ live in intern_program/
+└── vision_analyzer/       # this repo
+```
+
+To use a different location, set `VISION_ANALYZER_DATA_DIR` to the `intern_program` folder.
+
+`test/` holds exported standalone pipeline outputs.
 
 ## Key features
 

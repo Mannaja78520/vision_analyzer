@@ -3,12 +3,34 @@
 All tunable constants live here so they can be edited in one place without
 touching application logic.
 """
+import sys
+import os
+from pathlib import Path
 import cv2
 
-# -- File-system paths -----------------------------------------------------
-RECORDINGS_DIR     = "/home/mannaja/intern_in_MuroranIT/intern_program/videos/realsense/recordings"
-YOLO_MODEL_PATH    = "/home/mannaja/intern_in_MuroranIT/intern_program/models/drone_t_hook.pt"
-SCREENSHOTS_DIR    = "/home/mannaja/intern_in_MuroranIT/intern_program/pictures/screenshots"
+# -- Platform-aware UI font ------------------------------------------------
+# "DejaVu Sans" ships with most Linux distros; Windows uses "Segoe UI";
+# macOS uses "Helvetica Neue". Tkinter falls back gracefully if the font
+# is missing, but the explicit name avoids a jarring mismatch.
+if sys.platform == "win32":
+    UI_FONT_FAMILY = "Segoe UI"
+elif sys.platform == "darwin":
+    UI_FONT_FAMILY = "Helvetica Neue"
+else:
+    UI_FONT_FAMILY = "DejaVu Sans"
+
+# -- File-system paths (dynamic — works on any OS and any user account) ----
+# Resolve relative to this file's location so the analyzer works regardless
+# of the current working directory or OS path separator.
+# Data (models / videos / pictures) lives in intern_in_MuroranIT/intern_program.
+# Default: that repo cloned next to this one; override with VISION_ANALYZER_DATA_DIR.
+_PROG_DIR = Path(os.environ.get(
+    "VISION_ANALYZER_DATA_DIR",
+    Path(__file__).resolve().parent.parent / "intern_in_MuroranIT" / "intern_program",
+))
+RECORDINGS_DIR  = str(_PROG_DIR / "videos"    / "realsense" / "recordings")
+YOLO_MODEL_PATH = str(_PROG_DIR / "models"    / "drone_t_hook.pt")
+SCREENSHOTS_DIR = str(_PROG_DIR / "pictures"  / "screenshots")
 
 # -- Main panel display size -----------------------------------------------
 DISPLAY_W, DISPLAY_H = 320, 240
@@ -197,9 +219,10 @@ OP_PARAMS = {
                   "desc":   "Dark spots smaller than the kernel "
                             "(Close - input)."},
     # -- Blur --
-    "GaussBlur":     {"params": ["KX"],
-                      "kx_lbl": "Kernel size (odd)",
-                      "desc":   "Gaussian blur. Bigger kernel -> softer."},
+    "GaussBlur":     {"params": ["KX", "KY"],
+                      "kx_lbl": "Kernel X (odd)", "ky_lbl": "Kernel Y (odd)",
+                      "desc":   "Gaussian blur. Separate X/Y kernels -> "
+                                "directional blur (set KY=0 to mirror KX)."},
     "MedianBlur":    {"params": ["KX"],
                       "kx_lbl": "Kernel size (odd)",
                       "desc":   "Median blur - strong salt-&-pepper "
